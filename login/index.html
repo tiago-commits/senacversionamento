@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font: 16px system-ui, sans-serif;
+      color: #fff;
+      background: radial-gradient(ellipse at top left, #7600a8, #2a073e 70%, #190624);
+    }
+    main { width: min(100%, 360px); }
+    h1 { margin: 0 0 28px; text-align: center; }
+    label { display: block; margin-top: 16px; }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      font: inherit;
+    }
+    input {
+      margin-top: 6px;
+      border: 1px solid #c393d7;
+      color: inherit;
+      background: #240737;
+    }
+    button {
+      margin-top: 24px;
+      border: 0;
+      color: #fff;
+      background: #a500ba;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    :focus-visible { outline: 3px solid #f4b2ff; outline-offset: 3px; }
+    .hint { color: #edcff7; font-size: .875rem; }
+    #success, #created, #login-error, #recovery-sent { text-align: center; }
+    .text-button {
+      margin-top: 10px;
+      background: transparent;
+      color: #f3d3fa;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="login">
+      <h1>Login</h1>
+      <form id="login-form" aria-describedby="demo">
+        <label for="username">Usuário</label>
+        <input id="username" name="username" autocomplete="off" autocapitalize="none" required>
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" autocomplete="off" required>
+        <button type="submit">Entrar</button>
+        <button id="open-register" class="text-button" type="button">Criar sua conta</button>
+        <button id="open-recovery" class="text-button" type="button">Esqueci minha senha</button>
+        <p id="demo" class="hint">Dados de demonstração: <strong>gilberto</strong> / <strong>teste123</strong></p>
+      </form>
+    </section>
+    <section id="login-error" hidden>
+      <h1 id="error-title" tabindex="-1">Erro no login</h1>
+      <p>Usuário ou senha inválidos.</p>
+      <button id="retry-login" type="button">Tentar novamente</button>
+      <button id="error-recovery" class="text-button" type="button">Recuperar senha</button>
+    </section>
+    <section id="recovery" hidden>
+      <h1 id="recovery-title" tabindex="-1">Recuperar senha</h1>
+      <form id="recovery-form">
+        <label for="recovery-email">E-mail</label>
+        <input id="recovery-email" name="email" type="email" autocomplete="email" required>
+        <button type="submit">Solicitar recuperação</button>
+      </form>
+      <button id="cancel-recovery" class="text-button" type="button">Voltar para o login</button>
+    </section>
+    <section id="recovery-sent" hidden>
+      <h1 id="recovery-sent-title" tabindex="-1">Solicitação concluída</h1>
+      <p>Em um sistema real, as instruções seriam enviadas por e-mail. Esta é uma simulação.</p>
+      <button id="finish-recovery" type="button">Voltar para o login</button>
+    </section>
+    <section id="register" hidden>
+      <h1 id="register-title" tabindex="-1">Criar sua conta</h1>
+      <form id="register-form" autocomplete="off">
+        <label for="full-name">Nome</label>
+        <input id="full-name" name="full-name" required>
+        <label for="new-user">Usuário</label>
+        <input id="new-user" name="new-user" autocapitalize="none" required>
+        <label for="new-password">Senha</label>
+        <input id="new-password" name="new-password" type="password" autocomplete="new-password" required>
+        <button type="submit">Criar conta</button>
+        <p id="register-feedback" role="status"></p>
+        <button id="cancel-register" class="text-button" type="button">Voltar para o login</button>
+      </form>
+    </section>
+    <section id="created" hidden>
+      <h1 id="created-title" tabindex="-1">Conta criada com sucesso!</h1>
+      <p id="created-message"></p>
+      <button id="return-to-login" type="button">Voltar para o login</button>
+    </section>
+    <section id="success" hidden>
+      <h1 id="success-title" tabindex="-1">Acesso concluído</h1>
+      <p id="welcome"></p>
+      <button id="logout" type="button">Sair</button>
+    </section>
+  </main>
+  <script>
+    const form = document.querySelector('#login-form');
+    const login = document.querySelector('#login');
+    const username = document.querySelector('#username');
+    const password = document.querySelector('#password');
+    const success = document.querySelector('#success');
+    const successTitle = document.querySelector('#success-title');
+    const logout = document.querySelector('#logout');
+
+    const register = document.querySelector('#register');
+    const registerForm = document.querySelector('#register-form');
+    const created = document.querySelector('#created');
+    const createdMessage = document.querySelector('#created-message');
+
+    const registerFeedback = document.querySelector('#register-feedback');
+    const welcome = document.querySelector('#welcome');
+    // Contas fictícias em memória, descartadas quando a página é recarregada.
+    const accounts = new Map([['gilberto', { name: 'Gilberto', password: 'teste123' }]]);
+    let createdUsername = '';
+
+    function showScreen(current, next, focusTarget) {
+      current.hidden = true;
+      next.hidden = false;
+      focusTarget.focus();
+    }
+
+    const loginError = document.querySelector('#login-error');
+    const recovery = document.querySelector('#recovery');
+    const recoveryForm = document.querySelector('#recovery-form');
+    const recoverySent = document.querySelector('#recovery-sent');
+    const recoveryTitle = document.querySelector('#recovery-title');
+
+    document.querySelector('#retry-login').addEventListener('click', () => {
+      showScreen(loginError, login, password);
+    });
+
+    document.querySelector('#open-recovery').addEventListener('click', () => {
+      password.value = '';
+      showScreen(login, recovery, recoveryTitle);
+    });
+
+    document.querySelector('#error-recovery').addEventListener('click', () => {
+      showScreen(loginError, recovery, recoveryTitle);
+    });
+
+    recoveryForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      recoveryForm.reset();
+      showScreen(recovery, recoverySent, document.querySelector('#recovery-sent-title'));
+    });
+
+    document.querySelector('#cancel-recovery').addEventListener('click', () => {
+      recoveryForm.reset();
+      showScreen(recovery, login, username);
+    });
+
+    document.querySelector('#finish-recovery').addEventListener('click', () => {
+      showScreen(recoverySent, login, username);
+    });
+
+    document.querySelector('#open-register').addEventListener('click', () => {
+      showScreen(login, register, document.querySelector('#register-title'));
+    });
+
+    registerForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.querySelector('#full-name').value.trim();
+      const newUsername = document.querySelector('#new-user').value.trim().toLowerCase();
+      const newPassword = document.querySelector('#new-password').value;
+      if (!name || !newUsername || !newPassword.trim()) {
+        registerFeedback.textContent = 'Preenche o nome, o usuário e a senha.';
+        return;
+      }
+
+      if (accounts.has(newUsername) && newUsername !== 'gilberto') {
+        registerFeedback.textContent = 'Esse usuário já foi cadastrado nesta demonstração.';
+        return;
+      }
+
+      accounts.set(newUsername, { name, password: newPassword });
+      createdUsername = newUsername;
+      registerFeedback.textContent = '';
+      createdMessage.textContent = name + ', teu cadastro de demonstração foi concluído.';
+      registerForm.reset();
+      showScreen(register, created, document.querySelector('#created-title'));
+    });
+
+    document.querySelector('#cancel-register').addEventListener('click', () => {
+      registerForm.reset();
+      registerFeedback.textContent = '';
+      showScreen(register, login, username);
+    });
+
+    document.querySelector('#return-to-login').addEventListener('click', () => {
+      createdMessage.textContent = '';
+      form.reset();
+      username.value = createdUsername;
+      showScreen(created, login, password);
+    });
+
+    // Credenciais fictícias para demonstrar o fluxo local.
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const loginName = username.value.trim().toLowerCase();
+      const account = loginName === 'gilberto' && password.value === 'teste123'
+        ? { name: 'Gilberto', password: 'teste123' }
+        : accounts.get(loginName);
+      if (!account || password.value !== account.password) {
+        password.value = '';
+        showScreen(login, loginError, document.querySelector('#error-title'));
+        return;
+      }
+
+      form.reset();
+      welcome.textContent = 'Boas-vindas, ' + account.name + '!';
+      showScreen(login, success, successTitle);
+    });
+
+    logout.addEventListener('click', () => {
+      showScreen(success, login, username);
+    });
+  </script>
+</body>
+</html>
