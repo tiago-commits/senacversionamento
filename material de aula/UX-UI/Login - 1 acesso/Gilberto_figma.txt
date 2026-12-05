@@ -1,7 +1,0 @@
-Nome aluno: Gilberto Coutinho Morais
-link do figma: https://www.figma.com/make/RzA5vBS3avRbHQpkaPUt1m/Gerenciador-TaskFlow?t=vslseHSt5vRutOSE-1
-
-atividade a ser entrega ate 02-12-2026
-
-Figma Design - Telas de login, erros e sucesso:
-https://www.figma.com/design/JfJXPjZs1zzMEXitCdzxrE/Sem-t%C3%ADtulo?node-id=3-20
