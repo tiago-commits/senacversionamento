@@ -1,0 +1,6 @@
+nome aluno : colocar o nome do aluno
+
++ arquivo documento word nome aluno+datahoje
+
+
+atividade a ser entrega ate 02-12-2026
