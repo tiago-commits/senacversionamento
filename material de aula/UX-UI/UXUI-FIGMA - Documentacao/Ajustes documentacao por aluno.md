@@ -4,9 +4,10 @@ a ajustar
 
 ***enzo:***
 
-Etapa 2 – Definição dos Objetivos da Pesquisa ;;; 
+Etapa 2 – Definição dos Objetivos da Pesquisa ;;;
 
 ***onde que esta a resposta para essa questã***o ?
+
 
 
 Etapa 3 – Definição dos Objetivos da Pesquisa ;;;
@@ -17,14 +18,16 @@ refazer as questões
 
 Etapa 4 – Escolha dos Métodos de Pesquisa
 
-•	Observação; 
+•	Observação;
 
-•	Grupo focal; 
+•	Grupo focal;
 
-•	Pesquisa contextual. 
+•	Pesquisa contextual.
+
 
 
 **esses grupos eu não encontrei na sua resposta .. favor verificar**
+
 
 
 ii--------------------------------------------------------------------------------------------------------------------------------------------
@@ -33,7 +36,7 @@ Nathan
 
 Etapa 2 – Definição dos Objetivos da Pesquisa
 
-Resposta:**refazer,, as respostas precisam ser refeitas por conta de não apresentar um link direto e claro com o tema do projeto** 
+Resposta:**refazer,, as respostas precisam ser refeitas por conta de não apresentar um link direto e claro com o tema do projeto**
 
 1\.	Trazer uma biblioteca de informações para usuários.
 
@@ -51,15 +54,16 @@ Etapa 4 – Escolha dos Métodos de Pesquisa
 
 **refazer**
 
-•	Observação; 
+•	Observação;
 
-•	Grupo focal; 
+•	Grupo focal;
 
 ii--------------------------------------------------------------------------------------------------------------------------------------------
 
 
+
 Jonathan
-**Etapa 4 – Métodos de pesquisa**	
+**Etapa 4 – Métodos de pesquisa**
 
 **esses grupos eu não encontrei na sua resposta .. favor verificar**
 
@@ -89,15 +93,14 @@ ii------------------------------------------------------------------------------
 Pedro
 
 Etapa 2 – Definição dos Objetivos da Pesquisa
-melhorar: 
+melhorar:
 
-**você pode colocar exemplos de casos de uso para incrementar as perguntas que você fez** 
---------------------------------------------------------------------------------------------------------------------------------------------
+## **você pode colocar exemplos de casos de uso para incrementar as perguntas que você fez**
 
 david
 
 Etapa 4 – Escolha dos Métodos de Pesquisa
-**melhor o conteúdo da sua resposta para os itens do grupo abaixo** 
+**melhor o conteúdo da sua resposta para os itens do grupo abaixo**
 
 •	Observação;
 
@@ -117,6 +120,7 @@ complementar as suas resposta com casos de uso para formalizar as questões.
 
 
 
+
 Etapa 4 – Escolha dos Métodos de Pesquisa
 **melhor o conteúdo da sua resposta para os itens do grupo abaixo**
 •	Grupo focal;
@@ -124,5 +128,17 @@ Etapa 4 – Escolha dos Métodos de Pesquisa
 •	Pesquisa contextual.
 
 
-	
+
+\--------------------------------------------------------------------------------------------------------------------------------------------
+
+Ygor
+
+
+Etapa 4 – Escolha dos Métodos de Pesquisa
+**melhor o conteúdo da sua resposta para os itens do grupo abaixo**
+•	Grupo focal;
+
+•	Pesquisa contextual.
+
+
 
