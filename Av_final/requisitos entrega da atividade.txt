@@ -1,0 +1,5 @@
+nome aluno : colocar o nome do aluno
+responder no formato documento word e salvar o arquivo como o padrão 
+nome do aluno-datadehoje.docx
+
+atividade a ser entrega ate 15-12-2026
