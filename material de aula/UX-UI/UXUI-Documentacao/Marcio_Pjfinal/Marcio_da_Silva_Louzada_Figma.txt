@@ -1,0 +1,6 @@
+Marcio da Silva Louzada - Matricula 182610037
+Material do figma:
+Interação de Programa: https://www.figma.com/slides/aXdHsjtEPkU4MxaXr272N9
+Arquitetura do site: https://www.figma.com/board/sVa0aICTgj5alxVfSMawgx/Help-Stoquista---Arquitetura-Site?node-id=0-1&t=c1AhGTXqZmDAmZqo-1
+Pagina Inicial e Primeira interação: https://www.figma.com/slides/qiP2qAtXSMnFa5bOFjg9LG
+Prototipo Inicial: https://www.figma.com/design/Y3MUZKRqZ7DxYp4BbZLftH/Help-Stoquista-%E2%80%94-Prot%C3%B3tipo-visual?node-id=0-1&t=c1AhGTXqZmDAmZqo-1
