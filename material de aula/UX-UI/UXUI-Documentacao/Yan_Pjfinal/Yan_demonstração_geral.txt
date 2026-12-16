@@ -1,0 +1,17 @@
+1. Acesso, Cadastro e Confirmação
+Carregando: Verifica se há conta ativa; se houver, vai para Início, senão vai para Faça login.
+Faça login: Valida e-mail e senha para entrar (Sucesso → Início), ou direciona para Crie sua conta e Recuperar senha.
+Crie sua conta: Cadastra nome, e-mail e senha (mínimo 8 caracteres), seguindo para Sucesso → Início.
+Recuperar senha e Nova senha: Envia código por e-mail e permite redefinir a senha, levando para Sucesso → Faça login.
+Sucesso ("Tudo certo!"): Confirma a conclusão da ação e redireciona para Início (ou Faça login após trocar a senha).
+
+2. Telas de Erro
+Login, Recuperar senha e Nova senha (erro): Destacam em vermelho falhas específicas ("E-mail ou senha incorretos", "E-mail inválido" ou "Código inválido ou senha fora das regras"), permitindo corrigir e reenviar ou voltar ao login pelo "X".
+
+3. Telas Principais do Aplicativo
+Menu Lateral (Início - menu aberto): Dá acesso rápido a Início, Faixa de preço, Lista, Pesquisa, Se aventure, Me surpreenda e Configurações.
+Faixa de preço: Filtra e compara streamings pelo valor máximo mensal; tocar em um serviço exibe detalhes do plano.
+Lista ("Minha lista"): Cria e gerencia listas personalizadas de filmes e séries (exige login), mostrando em quais streamings estão disponíveis.
+Pesquisa e Se aventure: Buscam títulos por nome ou filtram por gênero; tocar em qualquer capa abre detalhes, avaliações e comparação de onde assistir.
+Me surpreenda: Sugere um título aleatório com seus streamings disponíveis; tocar leva aos detalhes da obra ou do plano.
+Configurações: Gerencia dados da conta (com "Encerrar sessão" voltando ao login) e define preferências como Faixa etária (Livre a +18) e Línguas, filtrando o catálogo exibido no app.
